@@ -1,7 +1,6 @@
 tox
 behave
 requests
-mock
 nose
 flake8
 coverage

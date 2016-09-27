@@ -18,7 +18,8 @@ Tests for util.ssh package.
 
 import logging
 import os
-import mock
+
+from unittest import mock
 
 from . import TestCase
 from .constants import HOST, make_new
@@ -81,6 +82,6 @@ class Test_TemporarySSHKey(TestCase):
             key.remove()
             self.assertTrue(os.path.isfile(key.path))
             # We should have a warning in the log
-            mock_logger.warn.assert_called_once()
+            mock_logger.warn.assert_called_once_with(mock.ANY)
         # Clean up the file
         key.remove()
