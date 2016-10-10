@@ -22,9 +22,8 @@ from unittest import mock
 
 from . import TestCase
 
+from commissaire import constants as C
 from commissaire import models
-
-
 
 
 class TestModel(TestCase):
@@ -65,3 +64,21 @@ class TestModel(TestCase):
         self.assertIn(
             'ssh_priv_key',
             instance.to_dict(secure=True))
+
+
+class TestNetworkModel(TestCase):
+    """
+    Extra tests for the Network model.
+    """
+
+    def test__validate(self):
+        """
+        Ensure that Network._validate enforces type rules.
+        """
+        network = models.Network.new(name='test', type=C.NETWORK_TYPE_DEFAULT)
+        self.assertIsNone(network._validate())
+        network.type = 'idnonotexist'
+        self.assertRaises(
+            models.ValidationError,
+            network._validate,
+        )
