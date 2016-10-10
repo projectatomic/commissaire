@@ -16,6 +16,8 @@
 Storage related module for Commissaire.
 """
 
+import logging
+
 
 class ConfigurationError(Exception):
     """
@@ -29,7 +31,10 @@ class StoreHandlerBase(object):
     Base class for all StoreHandler classes.
     """
 
-    # Subclasses override this, if applicable.
+    #: Class level LOGGER
+    logger = logging.getLogger('StorageHandler')
+
+    #: Subclasses override this, if applicable.
     container_manager_class = None
 
     @classmethod
