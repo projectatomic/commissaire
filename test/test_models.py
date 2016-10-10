@@ -66,19 +66,52 @@ class TestModel(TestCase):
             instance.to_dict(secure=True))
 
 
-class TestNetworkModel(TestCase):
+class _TypeValidationTest(TestCase):
+    """
+    Mixin to test models that need to do type testing.
+    """
+
+    #: The model to test
+    model = None
+    #: Keyword arguments to pass to the Model.new() method
+    model_kwargs = {'name': 'test'}
+    #: Valid types
+    valid_types = []
+
+    def test__validate_with_valid_types(self):
+        """
+        Ensure that _validate allows all known valid types.
+        """
+        local_kwargs = self.model_kwargs.copy()
+        for valid_type in self.valid_types:
+            local_kwargs['type'] = valid_type
+            instance = self.model.new(**local_kwargs)
+            self.assertIsNone(instance._validate())
+
+    def test__validate_with_invalid_types(self):
+        """
+        Ensure that _validate enforces type rules.
+        """
+        local_kwargs = self.model_kwargs.copy()
+        local_kwargs['type'] = 'idonotexist'
+        instance = self.model.new(**local_kwargs)
+
+        self.assertRaises(
+            models.ValidationError,
+            instance._validate,
+        )
+
+class TestClusterModel(_TypeValidationTest):
+    """
+    Extra tests for the Cluster model.
+    """
+    model = models.Cluster
+    valid_types = C.CLUSTER_TYPES
+
+
+class TestNetworkModel(_TypeValidationTest):
     """
     Extra tests for the Network model.
     """
-
-    def test__validate(self):
-        """
-        Ensure that Network._validate enforces type rules.
-        """
-        network = models.Network.new(name='test', type=C.NETWORK_TYPE_DEFAULT)
-        self.assertIsNone(network._validate())
-        network.type = 'idnonotexist'
-        self.assertRaises(
-            models.ValidationError,
-            network._validate,
-        )
+    model = models.Network
+    valid_types = C.NETWORK_TYPES
