@@ -13,8 +13,9 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+import commissaire.models as models
+
 from commissaire.bus import RemoteProcedureCallError
-from commissaire.models import ValidationError
 
 
 class StorageClient:
@@ -80,7 +81,7 @@ class StorageClient:
             }
             response = self.bus_mixin.request('storage.save', params=params)
             return model_instance.__class__.new(**response['result'])
-        except (RemoteProcedureCallError, ValidationError) as error:
+        except (RemoteProcedureCallError, models.ValidationError) as error:
             self.bus_mixin.logger.error(
                 '{}: Unable to save {} "{}": {}'.format(
                     self.bus_mixin.__class__.__name__,
@@ -110,3 +111,46 @@ class StorageClient:
                     model_instance.__class__.__name__,
                     model_instance.primary_key, error))
             raise error
+
+    # -----------------------------------------------------------------------
+    # Model-specific methods (esp. listable types)
+    # -----------------------------------------------------------------------
+
+    def get_cluster(self, name):
+        """
+        Issues a "storage.get" request for a cluster record over the bus
+        and returns a new Cluster instance from the response data.
+
+        :param name: Cluster name
+        :type name: str
+        :returns: A new Cluster instance with stored data
+        :rtype: commissaire.models.Cluster
+        :raises: commissaire.bus.RemoteProcedureCallError
+        """
+        return self.get(models.Cluster.new(name=name))
+
+    def get_host(self, address):
+        """
+        Issues a "storage.get" request for a host record over the bus
+        and returns a new Host instance from the response data.
+
+        :param address: Host address
+        :type address: str
+        :returns: A new Host instance with stored data
+        :rtype: commissaire.models.Host
+        :raises: commissaire.bus.RemoteProcedureCallError
+        """
+        return self.get(models.Host.new(address=address))
+
+    def get_network(self, name):
+        """
+        Issues a "storage.get" request for a network record over the bus
+        and returns a new Network instance from the response data.
+
+        :param name: Network name
+        :type name: str
+        :returns: A new Network instance with stored data
+        :rtype: commissaire.models.Network
+        :raises: commissaire.bus.RemoteProcedureCallError
+        """
+        return self.get(models.Network.new(name=name))
