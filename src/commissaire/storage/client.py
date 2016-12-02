@@ -133,11 +133,12 @@ class StorageClient:
             }
             response = self.bus_mixin.request('storage.list', params=params)
             model_list = []
+            child_class = model_class._list_class
             for child_dict in response['result']:
-                child_instance = model_class.new(**child_dict)
+                child_instance = child_class.new(**child_dict)
                 child_instance._validate()
                 model_list.append(child_instance)
-            model_instance = model_class._list_class.new()
+            model_instance = model_class.new()
             setattr(model_instance, model_class._list_attr, model_list)
             return model_instance
         except (RemoteProcedureCallError, models.ValidationError) as error:
