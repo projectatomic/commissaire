@@ -121,9 +121,9 @@ Vagrant.configure(2) do |config|
     end
     commissaire.vm.network "private_network", ip: "192.168.152.100"
     config.vm.synced_folder ".", "/vagrant", disabled: true
-    config.vm.synced_folder ".", "/vagrant/commissaire",  mount_options: ['vers=3']
-    config.vm.synced_folder "../commissaire-http", "/vagrant/commissaire-http",  mount_options: ['vers=3']
-    config.vm.synced_folder "../commissaire-service", "/vagrant/commissaire-service",  mount_options: ['vers=3']
+    config.vm.synced_folder ".", "/vagrant/commissaire", type: "sshfs"
+    config.vm.synced_folder "../commissaire-http", "/vagrant/commissaire-http",  type: "sshfs"
+    config.vm.synced_folder "../commissaire-service", "/vagrant/commissaire-service", type: "sshfs"
     commissaire.vm.provision "shell", inline: <<-SHELL
       echo "==> Setting hostname"
       sudo hostnamectl set-hostname commissaire
