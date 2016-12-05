@@ -8,7 +8,7 @@ Vagrant.configure(2) do |config|
 
     # Development servers server.
     config.vm.define "servers" do |servers|
-      servers.vm.box = "fedora/24-cloud-base"
+      servers.vm.box = "fedora/25-cloud-base"
       servers.vm.provider :libvirt do |domain|
        domain.memory = 1024
        domain.cpus = 1
@@ -40,7 +40,7 @@ Vagrant.configure(2) do |config|
     # Development Kubernetes server.
     # NOTE: This must start after etcd.
     config.vm.define "kubernetes", autostart: false do |kubernetes|
-      kubernetes.vm.box = "fedora/24-cloud-base"
+      kubernetes.vm.box = "fedora/25-cloud-base"
       kubernetes.vm.provider :libvirt do |domain|
        domain.memory = 1024
        domain.cpus = 1
@@ -67,7 +67,7 @@ Vagrant.configure(2) do |config|
 
     # Development Node 1
     config.vm.define "fedora-cloud" do |node|
-      node.vm.box = "fedora/24-cloud-base"
+      node.vm.box = "fedora/25-cloud-base"
       node.vm.provider :libvirt do |domain|
        domain.memory = 1024
        domain.cpus = 1
@@ -90,7 +90,7 @@ Vagrant.configure(2) do |config|
 
     # Development Node 1
     config.vm.define "fedora-atomic" do |node|
-      node.vm.box = "fedora/24-atomic-host"
+      node.vm.box = "fedora/25-atomic-host"
       node.vm.provider :libvirt do |domain|
        domain.memory = 1024
        domain.cpus = 1
@@ -114,7 +114,7 @@ Vagrant.configure(2) do |config|
   # Development commissaire server and services
   # NOTE: This must start after etcd.
   config.vm.define "commissaire", primary: true do |commissaire|
-    commissaire.vm.box = "fedora/24-cloud-base"
+    commissaire.vm.box = "fedora/25-cloud-base"
     commissaire.vm.provider :libvirt do |domain|
      domain.memory = 1024
      domain.cpus = 1
