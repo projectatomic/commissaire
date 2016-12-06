@@ -30,9 +30,9 @@ Vagrant
 A ``Vagrantfile`` is provided which will give you a full local development setup.
 
 To run the vagrant development environment make sure you have a supported
-virtualization system, vagrant installed, and have all commissaire projects checked
-out in the parent folder as the commissaire vagrant box will attempt to mount them
-over NFS.
+virtualization system, vagrant and vagrant-sshfs installed, and have all
+commissaire projects checked out in the parent folder as the commissaire
+vagrant box will attempt to mount them over SSH.
 
 .. code-block:: shell
 
@@ -49,10 +49,6 @@ virtualization system as well as vagrant installed and execute ``vagrant up``.
 .. warning::
 
    The initial run updates the systems and can take some time. To provision faster try ``vagrant up --parallel servers fedora-cloud fedora-atomic && vagrant up commissaire``.
-
-.. note::
-
-   On some Linux versions you may have to follow extra steps for vagrant. Here is an example for using vagrant with NFS on `Fedora <https://developer.fedoraproject.org/tools/vagrant/vagrant-nfs.html>`_.
 
 .. note::
 
