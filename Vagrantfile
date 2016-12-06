@@ -97,6 +97,7 @@ Vagrant.configure(2) do |config|
       end
       node.vm.network "private_network", ip: "192.168.152.111"
       config.vm.synced_folder ".", "/vagrant", disabled: true
+      config.vm.synced_folder ".", "/home/vagrant/sync", type: "sshfs"
       node.vm.provision "shell", inline: <<-SHELL
         echo "==> Setting hostname"
         sudo hostnamectl set-hostname fedora-atomic
