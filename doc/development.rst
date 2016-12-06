@@ -52,6 +52,15 @@ virtualization system as well as vagrant installed and execute ``vagrant up``.
 
 .. note::
 
+   The ``fedora-atomic`` host currently requires a manual work-around to
+   mount the shared folder at ``/home/vagrant/sync``.  After the box is up
+   the first time, run ``vagrant ssh fedora-atomic`` to log into the virtual
+   machine, then run ``sudo rpm-ostree install fuse-sshfs``.  Exit back out
+   to the host machine and restart the virtual machine with ``vagrant reload
+   fedora-atomic``.
+
+.. note::
+
     You will need to add an ssh pub key to ``/root/.ssh/authorized_keys`` on nodes if you will not be using ``cloud-init`` for bootstrapping.
 
 ==================== =============== ================ =========
