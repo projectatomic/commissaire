@@ -162,7 +162,11 @@ Vagrant.configure(2) do |config|
       sudo sed -i 's|"server_url": "http://127.0.0.1:2379"|"server_url": "http://192.168.152.101:2379"|g' /etc/commissaire/storage.conf
       sudo sed -i 's|^ExecStart=.*|ExecStart=/bin/bash -c ". /home/vagrant/commissaire_env/bin/activate \\&\\& commissaire-storage-service -c /etc/commissaire/storage.conf --bus-uri redis://192.168.152.101:6379"|' /etc/systemd/system/commissaire-storage.service
 
-      echo "===> Setting up commissaire-investigator-service to autostart"
+      echo "===> Setting up commissaire-clusterexec service to autostart"
+      sudo cp /vagrant/commissaire-service/conf/systemd/commissaire-clusterexec.service /etc/systemd/system/commissaire-clusterexec.service
+      sudo sed -i 's|^ExecStart=.*|ExecStart=/bin/bash -c ". /home/vagrant/commissaire_env/bin/activate \\&\\& commissaire-clusterexec-service --bus-uri redis://192.168.152.101:6379"|' /etc/systemd/system/commissaire-clusterexec.service
+
+      echo "===> Setting up commissaire-investigator service to autostart"
       sudo cp /vagrant/commissaire-service/conf/systemd/commissaire-investigator.service /etc/systemd/system/commissaire-investigator.service
       sudo sed -i 's|^ExecStart=.*|ExecStart=/bin/bash -c ". /home/vagrant/commissaire_env/bin/activate \\&\\& commissaire-investigator-service --bus-uri redis://192.168.152.101:6379"|' /etc/systemd/system/commissaire-investigator.service
 
@@ -179,7 +183,11 @@ Vagrant.configure(2) do |config|
       sudo systemctl enable commissaire-storage
       sudo systemctl start commissaire-storage
 
-      echo "===> Starting commissaire-investigator"
+      echo "===> Starting commissaire-clusterexec service"
+      sudo systemctl enable commissaire-clusterexec
+      sudo systemctl start commissaire-clusterexec
+
+      echo "===> Starting commissaire-investigator service"
       sudo systemctl enable commissaire-investigator
       sudo systemctl start commissaire-investigator
 
