@@ -46,13 +46,6 @@ DEFAULT_ETCD_STORE_HANDLER = {
     'models': []
 }
 
-# Default Kubernetes configuration
-# (server URL provided by store handler)
-DEFAULT_KUBERNETES_STORE_HANDLER = {
-    'name': 'commissaire.store.kubestorehandler',
-    'models': ['*']
-}
-
 # Cluster Status Codes
 CLUSTER_STATUS_OK = 'ok'
 CLUSTER_STATUS_DEGRADED = 'degraded'
