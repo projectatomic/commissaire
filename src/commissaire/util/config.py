@@ -175,4 +175,4 @@ def import_plugin(module_name, default_package, base_class):
                     module_name, base_class.__name__))
         return plugin_class
     except (AttributeError, ImportError, TypeError) as error:
-        raise ConfigurationError(str(error))
+        raise ConfigurationError(error.args[0])
