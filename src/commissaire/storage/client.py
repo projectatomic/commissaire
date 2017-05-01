@@ -146,7 +146,7 @@ class StorageClient:
                 queues=queue, callbacks=callbacks)
             consumer_list.append(consumer)
             self.bus_mixin.logger.info(
-                'Listening for "{}" notifications'.format(routing_key))
+                'Listening for "%s" notifications', routing_key)
         return consumer_list
 
     def get(self, model_instance):
