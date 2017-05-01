@@ -30,7 +30,7 @@ class ConfigurationError(CommissaireError):
     pass
 
 
-class StoreHandlerBase(object):
+class StoreHandlerBase(object):  # pragma: no cover
     """
     Base class for all StoreHandler classes.
     """

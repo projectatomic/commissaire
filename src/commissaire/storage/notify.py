@@ -35,7 +35,7 @@ class StorageNotify(object):
         self._queue = None
         self._producer = None
 
-    def connect(self, exchange, channel):
+    def connect(self, exchange, channel):  # pragma: no cover
         """
         Readies the StorageNotify for publishing notification messages by
         setting up a kombu.Producer.
@@ -77,7 +77,7 @@ class StorageNotify(object):
                 kombu.Exchange.TRANSIENT_DELIVERY_MODE)
         else:
             # This means the connect() method was not called.
-            self.logger.warn('Not publishing "{}"'.format(routing_key))
+            self.logger.warn('Not publishing "%s"', routing_key)
 
     def created(self, model_instance):
         """
