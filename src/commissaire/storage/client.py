@@ -63,7 +63,8 @@ def NotifyCallback(func):
                 'Invalid event "%s" in notification', event_name)
             return
 
-        model_type = getattr(models, class_name)
+        # Pick a default that will fail the issubclass() test.
+        model_type = getattr(models, class_name, object)
         if not issubclass(model_type, models.Model):
             logger.warn(
                 'Invalid class "%s" in notification', class_name)
@@ -73,7 +74,7 @@ def NotifyCallback(func):
             model_instance = model_type.new(**model_data)
         except TypeError as error:
             logger.warn(
-                'Invalid model in notification: %s',
+                'Invalid "%s" model in notification: %s',
                 class_name, error.args[0])
             return
 
