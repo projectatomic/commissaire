@@ -111,9 +111,26 @@ def _read_etcd_config_key(key, json_object):
     """
     Tries to read from etcd as described in read_config_file().
     """
+    # Log relevant environment variables.
+    # We know we have at least ETCD_MACHINES.
+    def maybe_print_environ(key, secret=False):
+        if key in os.environ:
+            value = '(redacted)' if secret else repr(os.environ[key])
+            print('  {}={}'.format(key, value))
+        else:
+            print('  {} not defined'.format(key))
+    print('Environment variables:')
+    maybe_print_environ('ETCD_MACHINES')
+    maybe_print_environ('ETCD_TLSPEM')
+    maybe_print_environ('ETCD_TLSKEY')
+    maybe_print_environ('ETCD_CACERT')
+    maybe_print_environ('ETCD_USERNAME')
+    maybe_print_environ('ETCD_PASSWORD', secret=True)
+
     try:
         client = etcd.Client(**etcd_client_args())
         json_object.update(json.loads(client.get(key).value))
+        print('Using configuration in etcd at "{}"'.format(key))
     except etcd.EtcdConnectionFailed as error:
         print(
             'Connection to etcd failed: {}'.format(error.args[0]),
