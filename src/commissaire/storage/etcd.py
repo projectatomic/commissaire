@@ -138,7 +138,7 @@ class EtcdStoreHandler(StoreHandlerBase):
         # XXX Temporary hack to merge Host and HostCreds models
         #     to the same etcd key.
         if (isinstance(model_instance, models.HostCreds) or
-            isinstance(model_instance, models.Host)):
+                isinstance(model_instance, models.Host)):
             try:
                 merge_dict = json.loads(self._store.get(key).value)
                 final_dict = json.loads(json_string)
